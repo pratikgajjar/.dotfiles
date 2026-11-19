@@ -136,6 +136,7 @@
           "ollama-app"
           "chatgpt"
           "recall"
+          "easyclipproxyapi" # pratikgajjar/tap; not in nixpkgs or homebrew-cask
           "android-platform-tools"
         ];
       };
