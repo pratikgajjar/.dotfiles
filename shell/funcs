@@ -469,4 +469,11 @@ function pg { pgrep -fa "$1" | grep -E --color "$1"; }
 # Print kubectl_aliases alias before executing
 #function kubectl() { echo "+ kubectl $@">&2; command kubectl $@; }
 
+# A full-screen app that dies without cleanup, such as one on the far side of a
+# dropped ssh, leaves mouse reporting and the kitty keyboard protocol on; clicks
+# then type `0;70;22M` at the prompt. No app owns the terminal at a prompt, so
+# turn them off there: mouse modes, kitty keyboard flags, and cursor visibility.
+_term_sane() { printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l\e[=0;1u\e[?25h'; }
+autoload -Uz add-zsh-hook && add-zsh-hook precmd _term_sane
+
 
