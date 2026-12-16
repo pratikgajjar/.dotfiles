@@ -7,12 +7,6 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     # Setup homebrew
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
-    # Override nix-homebrew's pinned brew — casks need >=6.0.13 (command_wrapper artifact)
-    brew-src = {
-      url = "github:Homebrew/brew/6.0.13";
-      flake = false;
-    };
-    nix-homebrew.inputs.brew-src.follows = "brew-src";
   };
 
   outputs = inputs@{ self, nix-darwin, nixpkgs, nix-homebrew, ... }:
