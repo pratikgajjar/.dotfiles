@@ -192,8 +192,6 @@ if [ -f '/opt/homebrew/share/google-cloud-sdk/path.zsh.inc' ]; then . '/opt/home
 # override oh-my-zsh gcm to use main
 alias gcm='git checkout main'
 
-# Save tmux session (resurrect) then reboot — restores exact layout on next boot
-alias reboot-save='~/.config/tmux/plugins/tmux-resurrect/scripts/save.sh && sudo reboot'
 alias codex="codex-yolo"
 
 . "$HOME/.local/bin/env"

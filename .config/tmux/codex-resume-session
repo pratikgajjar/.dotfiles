@@ -1,2 +1,0 @@
-#!/bin/zsh
-codex resume --dangerously-bypass-approvals-and-sandbox "$1"
